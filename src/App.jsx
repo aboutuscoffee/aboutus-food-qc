@@ -18,6 +18,12 @@ import HistoryTab from './components/qc/HistoryTab';
 import ReferenceTab from './components/qc/ReferenceTab';
 
 export default function App() {
+  useEffect(() => {
+    if ('caches' in window) {
+      caches.keys().then(names => Promise.all(names.map(n => caches.delete(n))));
+    }
+  }, []);
+
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState('new');
